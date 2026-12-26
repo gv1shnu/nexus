@@ -1,8 +1,10 @@
 # Nexus Search
 
-Nexus is a local metasearch app that combines results from several search sources into a tabbed view.
+Nexus is a metasearch app that combines results from several search sources into a tabbed view.
 
 ![Nexus home page](docs/nexus-home.png)
+
+**Live:** [nexus-lixx.onrender.com](https://nexus-lixx.onrender.com/) (free hosting, so the first visit can be slow)
 
 ## Run locally
 
@@ -34,4 +36,4 @@ The Node server serves the browser interface and queries sources in parallel. It
 
 ## Licence
 
-There is no project-level LICENSE file. The package metadata declares ISC; the project licence needs confirmation. The bundled Sherlock site database includes its MIT notice in `backend/util/SHERLOCK-LICENSE.txt`.
+[MIT](LICENSE). The bundled Sherlock site database has its own MIT notice in `backend/util/SHERLOCK-LICENSE.txt`.
