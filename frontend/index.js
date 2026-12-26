@@ -1,3 +1,6 @@
+// Empty when the backend serves this page; set in config.js when hosted elsewhere.
+const API_BASE = window.NEXUS_API_BASE || "";
+
 let currentQuery = sessionStorage.getItem("currentQuery") || "";
 let currentPage = parseInt(sessionStorage.getItem("currentPage")) || 1;
 let currentSort = sessionStorage.getItem("currentSort") || "date";
@@ -20,7 +23,7 @@ const dateObserver = new IntersectionObserver((entries, observer) => {
                 const url = dateSpan.dataset.url;
                 dateSpan.innerHTML = "<i>resolving...</i>";
 
-                fetch(`/api/resolve-date?url=${encodeURIComponent(url)}`)
+                fetch(`${API_BASE}/api/resolve-date?url=${encodeURIComponent(url)}`)
                     .then(r => r.json())
                     .then(data => {
                         if (data.publishedDate) {
@@ -102,7 +105,7 @@ window.addEventListener("popstate", (e) => {
 // Wake SearXNG as soon as the page loads — it sleeps independently of the app on
 // free hosting, so this gives it a head start (~cold start) before the first
 // search. Fire-and-forget; ignored when SearXNG isn't configured.
-fetch("/api/warm").catch(() => {});
+fetch(`${API_BASE}/api/warm`).catch(() => {});
 
 input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") search();
@@ -159,9 +162,12 @@ function goHome() {
     document.getElementById("sortBtn").style.display = "none";
     document.getElementById("homeBtn").style.display = "none";
     
-    // Clear storage
-    sessionStorage.clear();
-    localStorage.clear();
+    // Clear only Nexus's own storage: other sites can share this origin
+    ["currentQuery", "currentPage", "currentSort", "currentTab", "lastData"]
+        .forEach(key => sessionStorage.removeItem(key));
+    Object.keys(localStorage)
+        .filter(key => key.startsWith("nexus_"))
+        .forEach(key => localStorage.removeItem(key));
     
     // Reset URL to clean state
     window.history.pushState({}, "", window.location.pathname);
@@ -327,7 +333,7 @@ async function search(page = 1, shouldUpdateUrl = true, forceQuery = null) {
         renderTab(lastData, currentTab);
 
         try {
-            const url = `/api/search/stream?q=${encodeURIComponent(q)}&page=${currentPage}&sort=${currentSort}`;
+            const url = `${API_BASE}/api/search/stream?q=${encodeURIComponent(q)}&page=${currentPage}&sort=${currentSort}`;
             const source = new EventSource(url);
 
             source.onmessage = (event) => {
@@ -408,7 +414,7 @@ async function search(page = 1, shouldUpdateUrl = true, forceQuery = null) {
 // server-side). Unlike the streaming path, results arrive already ordered.
 async function runRankedSearch(q, cacheKey, shouldUpdateUrl) {
     try {
-        const url = `/api/search?q=${encodeURIComponent(q)}&sort=relevance`;
+        const url = `${API_BASE}/api/search?q=${encodeURIComponent(q)}&sort=relevance`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`Server responded ${res.status}`);
         const data = await res.json();

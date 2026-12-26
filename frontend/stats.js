@@ -1,4 +1,4 @@
-const API = "/api/stats";
+const API = `${window.NEXUS_API_BASE || ""}/api/stats`;
 const content = document.getElementById("content");
 
 const pct = n => `${(n * 100).toFixed(1)}%`;

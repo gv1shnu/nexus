@@ -4,7 +4,7 @@ Nexus is a metasearch app that combines results from several search sources into
 
 ![Nexus home page](docs/nexus-home.png)
 
-**Live:** [nexus-lixx.onrender.com](https://nexus-lixx.onrender.com/) (free hosting, so the first visit can be slow)
+**Live:** [vishnugandarapu.in/nexus](https://www.vishnugandarapu.in/nexus/) (the search server is on free hosting, so the first search can be slow)
 
 ## Run locally
 
