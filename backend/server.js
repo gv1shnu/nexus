@@ -88,7 +88,7 @@ const ENGINES = {
   reddit,
   arxiv,
   osint,
-  google
+  ...(process.env.GOOGLE_SEARCH_PERMISSION_CONFIRMED === '1' ? { google } : {})
 };
 
 app.get('/api/search', async (req, res) => {
@@ -101,7 +101,7 @@ app.get('/api/search', async (req, res) => {
     return res.status(400).json({ error: 'Missing query parameter' });
   }
 
-  logInfo(`Searching: "${query}" (sort=${sortBy}, page=${page})`); // Replaced console.log
+  logInfo(`Searching (sort=${sortBy}, page=${page})`); // Replaced console.log
 
   // Opt-in routing: with ?route=auto, only fan out to the engines the classifier
   // deems suitable for this query. Default stays every engine — Nexus's "go wide".
@@ -120,7 +120,7 @@ app.get('/api/search', async (req, res) => {
   const cacheHit = !!merged;
 
   if (cacheHit) {
-    logInfo(`Cache hit for "${query}"`);
+    logInfo("Search cache hit");
   } else {
     // Fire the selected engines in parallel, timing each independently.
     const promises = engineNames.map(name => {
@@ -188,7 +188,6 @@ app.get('/api/search', async (req, res) => {
   metrics.record({
     type: 'search',
     endpoint: 'rest',
-    query,
     sort: sortBy,
     cacheHit,
     engines: engineStats,
@@ -284,7 +283,7 @@ app.get('/api/search/stream', (req, res) => {
   // Important: Flush headers immediately
   res.write('\n');
 
-  logInfo(`Streaming Search: "${query}" (sort=${sortBy})`); // Replaced console.log
+  logInfo(`Streaming search (sort=${sortBy})`); // Replaced console.log
 
   const totalTimer = metrics.timer();
   const engineStats = [];
@@ -345,11 +344,10 @@ app.get('/api/search/stream', (req, res) => {
       .finally(() => {
         completed++;
         if (completed === engineNames.length) {
-          logInfo(`Streaming complete for "${query}"`); // Replaced console.log
+          logInfo("Streaming search complete"); // Replaced console.log
           metrics.record({
             type: 'search',
             endpoint: 'stream',
-            query,
             sort: sortBy,
             cacheHit: false,
             engines: engineStats,

@@ -22,7 +22,6 @@ const row = (label, value) => console.log(`  ${label.padEnd(30)} ${value}`);
 console.log('\n  Nexus — usage & performance stats');
 console.log('  ' + '─'.repeat(44));
 row('Searches served', s.searches);
-row('Unique queries', s.uniqueQueries);
 row('Avg results / search', s.avgResultsPerSearch);
 row('Most results in one search', s.maxResultsInOneSearch);
 row('Total results served', s.totalResultsServed.toLocaleString());

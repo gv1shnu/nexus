@@ -26,7 +26,7 @@ function render(s) {
     // --- Headline cards ---
     const cards = [
         card(`${ttfr.p95}<small> ms</small>`, "Time-to-first-result (p95)", "perceived latency over SSE", true),
-        card(num(s.searches), "Searches served", `${num(s.uniqueQueries)} unique queries`),
+        card(num(s.searches), "Searches served", "Recorded searches"),
         card(num(s.avgResultsPerSearch), "Avg results / query", `peak ${num(s.maxResultsInOneSearch)}`),
         card(num(s.totalResultsAggregated), "Results aggregated", `across ${Object.keys(s.engines || {}).length} sources`),
         card(pct(s.cacheHitRate), "Cache hit rate", "on repeat queries"),

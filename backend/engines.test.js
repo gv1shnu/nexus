@@ -69,7 +69,7 @@ describe('Engine Integration Tests', () => {
         expect(count).toBeGreaterThan(0);
     }, 25000);
 
-    test('Google returns results', async () => {
+    (process.env.GOOGLE_SEARCH_PERMISSION_CONFIRMED === '1' ? test : test.skip)('Google returns results', async () => {
         const data = await google.search(QUERY);
         const count = (data.web || []).length;
 

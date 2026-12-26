@@ -131,6 +131,9 @@ async function fetchPage(query, { num = 20, start = 0, safe = 'off' } = {}) {
 // Engine entrypoint: returns Nexus's shaped { web } payload. Fails soft to an empty
 // list on any error (block, CAPTCHA, timeout, markup change) so the fan-out survives.
 async function search(query) {
+    // Google disallows automated /search access in robots.txt. Enable only
+    // with explicit permission from Google.
+    if (process.env.GOOGLE_SEARCH_PERMISSION_CONFIRMED !== '1') return { web: [] };
     try {
         const html = await fetchPage(query);
         if (/\/sorry\/|unusual traffic/i.test(html)) return { web: [] }; // rate-limited

@@ -9,8 +9,7 @@
  *
  * Output: docs/serp/serp-<engine>.png  (+ the extracted title/domain list on stdout)
  *
- * Note: Google shows a reCAPTCHA to datacenter / flagged IPs. Run from a normal
- * residential connection if the Google capture comes back empty.
+ * Google capture requires explicit permission from Google.
  */
 const puppeteer = require('puppeteer');
 const path = require('path');
@@ -52,7 +51,7 @@ function overlay(selector, maxN) {
 const ENGINES = [
   { name: 'duckduckgo', url: q => `https://duckduckgo.com/?q=${q}&ia=web&kl=us-en`, sel: 'a[data-testid="result-title-a"]' },
   { name: 'bing',       url: q => `https://www.bing.com/search?q=${q}&setlang=en-us&cc=us`, sel: '#b_results li.b_algo h2' },
-  { name: 'google',     url: q => `https://www.google.com/search?q=${q}&hl=en&gl=us&num=10`, sel: '#search h3, #rso h3' },
+  ...(process.env.GOOGLE_SEARCH_PERMISSION_CONFIRMED === '1' ? [{ name: 'google',     url: q => `https://www.google.com/search?q=${q}&hl=en&gl=us&num=10`, sel: '#search h3, #rso h3' }] : []),
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

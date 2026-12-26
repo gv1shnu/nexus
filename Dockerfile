@@ -19,8 +19,8 @@ RUN python3 -m venv venv \
     && ./venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Node deps (production only — jest/supertest are devDependencies).
-COPY package.json ./
-RUN npm install --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 # App source (backend + frontend).
 COPY . .

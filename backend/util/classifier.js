@@ -20,7 +20,7 @@ const { tokenize } = require('./bm25');
 // aren't wired into the fan-out yet — `runnableEngines()` filters them out so a
 // caller can route real traffic without hitting a missing module.
 const ENGINE_REGISTRY = {
-    google:        { implemented: true },
+    google:        { implemented: process.env.GOOGLE_SEARCH_PERMISSION_CONFIRMED === '1' },
     searxng:       { implemented: true },
     ddg:           { implemented: true },
     wikipedia:     { implemented: true },

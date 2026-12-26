@@ -68,7 +68,6 @@ function summarize(file = METRICS_FILE) {
         return { searches: 0, note: 'No searches recorded yet.' };
     }
 
-    const uniqueQueries = new Set(searches.map(s => (s.query || '').trim().toLowerCase()));
     const cacheHits = searches.filter(s => s.cacheHit).length;
 
     // Latency is only meaningful for real work (cache misses do the fan-out).
@@ -109,7 +108,6 @@ function summarize(file = METRICS_FILE) {
 
     return {
         searches: searches.length,
-        uniqueQueries: uniqueQueries.size,
         cacheHitRate: +(cacheHits / searches.length).toFixed(3),
         avgResultsPerSearch: +mean(finalTotals).toFixed(1),
         maxResultsInOneSearch: Math.max(...finalTotals),
