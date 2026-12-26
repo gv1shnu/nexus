@@ -2,7 +2,7 @@
 
 Nexus is a metasearch app that combines results from several search sources into a tabbed view.
 
-![Nexus home page](docs/nexus-home.png)
+![Nexus results for "alan turing", with tabs for web, docs, code, academic and Wikipedia](docs/nexus-results.png)
 
 **Live:** [vishnugandarapu.in/nexus](https://www.vishnugandarapu.in/nexus/) (the search server is on free hosting, so the first search can be slow)
 
