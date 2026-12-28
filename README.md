@@ -1,5 +1,13 @@
 # Nexus Search
 
+![Node.js](https://img.shields.io/badge/node.js-18%2B-5FA04E)
+![Express](https://img.shields.io/badge/express-5-404040)
+![JavaScript](https://img.shields.io/badge/javascript-frontend-F7DF1E)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
+![Search](https://img.shields.io/badge/search-SearXNG%20%2B%20DDGS-3050FF)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED)
+![Tests](https://img.shields.io/badge/tests-Jest-C21325)
+
 Nexus is a metasearch app that combines results from several search sources into a tabbed view.
 
 ![Nexus results for "alan turing", with tabs for web, docs, code, academic and Wikipedia](docs/nexus-results.png)
